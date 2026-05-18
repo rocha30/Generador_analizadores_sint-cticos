@@ -1,0 +1,32 @@
+(* Grammar specification for a simple arithmetic / assignment language.
+   Token names must match those produced by test.yal / generated/lexer.py. *)
+
+%token NUM ID PLUS MINUS TIMES DIV LPAREN RPAREN ASSIGN SEMI
+IGNORE ws
+
+%%
+
+(* A program is a sequence of one or more statements *)
+Program    -> StmtList
+
+StmtList   -> StmtList Stmt
+StmtList   -> Stmt
+
+(* A statement is either an assignment or a bare expression *)
+Stmt       -> ID ASSIGN Expr SEMI
+Stmt       -> Expr SEMI
+
+(* Additive expressions *)
+Expr       -> Expr PLUS  Term
+Expr       -> Expr MINUS Term
+Expr       -> Term
+
+(* Multiplicative expressions *)
+Term       -> Term TIMES Factor
+Term       -> Term DIV   Factor
+Term       -> Factor
+
+(* Atoms *)
+Factor     -> LPAREN Expr RPAREN
+Factor     -> NUM
+Factor     -> ID
