@@ -1,0 +1,19 @@
+(* Simple arithmetic language — test specification *)
+
+let digit   = ['0'-'9']
+let letter  = ['a'-'z''A'-'Z''_']
+let alnum   = ['a'-'z''A'-'Z''0'-'9''_']
+let ws      = [' ''\t''\n''\r']
+
+rule tokens =
+    digit+              { return ("NUM", lexeme) }
+  | letter alnum*       { return ("ID", lexeme) }
+  | '+'                 { return ("PLUS", lexeme) }
+  | '-'                 { return ("MINUS", lexeme) }
+  | '*'                 { return ("TIMES", lexeme) }
+  | '/'                 { return ("DIV", lexeme) }
+  | '('                 { return ("LPAREN", lexeme) }
+  | ')'                 { return ("RPAREN", lexeme) }
+  | '='                 { return ("ASSIGN", lexeme) }
+  | ';'                 { return ("SEMI", lexeme) }
+  | ws+                 { (* skip whitespace *) }
