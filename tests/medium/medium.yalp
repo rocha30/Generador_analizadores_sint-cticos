@@ -1,0 +1,22 @@
+(* Medium grammar: assignment statements and additive expressions *)
+
+%token NUM ID EQ PLUS SEMI
+
+%%
+
+(* A program is a sequence of statements *)
+Program  -> StmtList
+
+StmtList -> StmtList Stmt
+StmtList -> Stmt
+
+(* A statement is an assignment or a bare expression *)
+Stmt     -> ID EQ Expr SEMI
+Stmt     -> Expr SEMI
+
+(* Additive expression chain *)
+Expr     -> Expr PLUS Atom
+Expr     -> Atom
+
+Atom     -> NUM
+Atom     -> ID

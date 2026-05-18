@@ -1,0 +1,11 @@
+(* Simple grammar: a non-empty list of integer numbers *)
+
+%token NUM
+
+%%
+
+(* A program is a non-empty list of numbers *)
+Program  -> NumList
+
+NumList  -> NumList NUM
+NumList  -> NUM

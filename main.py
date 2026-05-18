@@ -2,12 +2,13 @@
 Entry point for the lexer/parser generator tool.
 
 Usage:
-    python main.py <file.yal>                  # generate lexer
-    python main.py <file.yal> --test           # generate + run quick lexer test
-    python main.py <file.yalp>                 # generate parser
-    python main.py <file.yalp> --verbose       # generate parser with full trace
-    python main.py <file.yal> <file.yalp>      # generate both
-    python main.py <file.yal> <file.yalp> --test  # generate both + run end-to-end test
+    python main.py --gui                           # launch graphical interface
+    python main.py <file.yal>                      # generate lexer
+    python main.py <file.yal> --test               # generate + run quick lexer test
+    python main.py <file.yalp>                     # generate parser
+    python main.py <file.yalp> --verbose           # generate parser with full trace
+    python main.py <file.yal> <file.yalp>          # generate both
+    python main.py <file.yal> <file.yalp> --test   # generate both + run end-to-end test
 """
 
 import sys
@@ -109,9 +110,19 @@ def run_end_to_end_test(yal_path, yalp_path):
 # Main
 # ------------------------------------------------------------------
 
+def launch_gui():
+    from ui.interface import main as gui_main
+    gui_main()
+
+
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     flags = {a for a in sys.argv[1:] if a.startswith('--')}
+
+    # Launch GUI when requested or when no arguments are given
+    if '--gui' in flags or not sys.argv[1:]:
+        launch_gui()
+        return
 
     if not args:
         usage()

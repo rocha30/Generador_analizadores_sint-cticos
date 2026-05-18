@@ -1,0 +1,4 @@
+total = 100;
+descuento = 15;
+neto = total - descuento;
+impuesto = neto # 12;

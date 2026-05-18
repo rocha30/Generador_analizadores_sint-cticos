@@ -1,0 +1,8 @@
+(* Simple test: integer literals and whitespace only *)
+
+let digit = ['0'-'9']
+let ws    = [' ' '\t' '\n' '\r']
+
+rule tokens =
+    digit+  { return ("NUM", lexeme) }
+  | ws+     { (* skip whitespace *) }
